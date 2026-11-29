@@ -18,10 +18,7 @@ const BASE_URL = "https://sos-healthcare.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
-  title: {
-    default: "SOS Healthcare — Hospital Discovery & Emergency Guidance",
-    template: "%s | SOS Healthcare",
-  },
+  title: "SOS Healthcare",
 
   description:
     "SOS Healthcare: Location-aware emergency guidance, emergency contact alerts, nearby hospital discovery, and private appointment planning.",
@@ -67,7 +64,7 @@ export const metadata: Metadata = {
 
     siteName: "SOS Healthcare",
 
-    title: "SOS Healthcare — Hospital Discovery & Emergency Guidance",
+    title: "SOS Healthcare",
 
     description:
       "Location-aware emergency guidance, emergency contact alerts, nearby hospital discovery, and private appointment planning.",
@@ -76,7 +73,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "SOS Healthcare — Emergency Ambulance & Hospital Finder",
+    title: "SOS Healthcare",
 
     description:
       "Location-aware emergency tools, nearby hospital discovery, and health information sharing.",

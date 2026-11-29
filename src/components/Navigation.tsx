@@ -7,6 +7,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getLocalizedPatientName } from "@/lib/patient-name";
 import { LanguageSelector } from "@/components/LanguageSelector";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
 import {
   HomeIcon,
@@ -159,6 +160,9 @@ export function Navigation() {
       {/* Language Selector */}
       <LanguageSelector compact />
 
+      {/* Theme Toggle */}
+      <ThemeToggle />
+
       {/* Mobile hamburger button */}
       <div className="lg:hidden">
         <button
@@ -271,6 +275,19 @@ export function Navigation() {
           )}
         </div>
       )}
+
+      {/* Dedicated Settings gear icon immediately beside authenticated profile */}
+      <Link
+        href="/settings"
+        aria-label={t.common.settings || "Settings"}
+        title={t.common.settings || "Settings"}
+        className={cn(
+          "inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-teal-500",
+          pathname === "/settings" && "bg-gray-100 dark:bg-gray-800 text-teal-600 dark:text-teal-400 font-bold"
+        )}
+      >
+        <SettingsIcon className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
+      </Link>
 
       {/* Mobile slide-down navigation panel */}
       {mobileOpen && (

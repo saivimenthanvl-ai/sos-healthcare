@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SosLogo } from "@/components/SosLogo";
 
 export const metadata = {
-  title: "SOS Healthcare — Hospital Discovery & Emergency Guidance",
+  title: "SOS Healthcare",
   description:
     "SOS Healthcare: Location-aware emergency guidance, emergency contact alerts, nearby hospital discovery, and private appointment planning.",
 };
@@ -24,9 +24,8 @@ export default function MainLayout({
               <SosLogo size={28} className="w-7 h-7" priority />
               <span>SOS Healthcare</span>
             </Link>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <Navigation />
-              <ThemeToggle />
             </div>
           </div>
         </div>

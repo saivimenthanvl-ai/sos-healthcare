@@ -89,7 +89,12 @@ export async function POST(request: NextRequest) {
     });
 
     if (!res.ok) {
-      console.warn("[Places API New response status]:", res.status);
+      if (res.status === 403) {
+        // Places API (New) is not enabled or requires billing/activation on the Google Cloud project.
+        // Fall back gracefully to verified hospitals repository without logging disruptive errors.
+      } else {
+        console.warn("[Places API New response status]:", res.status);
+      }
       return NextResponse.json({
         hospitals: verifiedMatches,
         source: "verified_fallback",
