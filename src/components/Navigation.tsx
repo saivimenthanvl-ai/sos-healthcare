@@ -194,7 +194,7 @@ export function Navigation() {
               </div>
             )}
             <span className="hidden md:inline-block text-xs font-semibold max-w-[8rem] xl:max-w-[12rem] truncate text-gray-800 dark:text-gray-200">
-              {displayName}
+              <bdi dir="auto">{displayName}</bdi>
             </span>
           </button>
 
@@ -203,7 +203,7 @@ export function Navigation() {
               <div className="px-4 py-2 border-b border-gray-100 dark:border-gray-800">
                 <p className="text-[11px] text-gray-500 dark:text-gray-400 font-medium">Signed in as</p>
                 <p className="text-sm font-bold text-gray-900 dark:text-white truncate">
-                  {displayName}
+                  <bdi dir="auto">{displayName}</bdi>
                 </p>
                 {user.email && (
                   <p className="text-[11px] text-gray-400 dark:text-gray-500 truncate">{user.email}</p>

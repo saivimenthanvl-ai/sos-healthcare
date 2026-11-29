@@ -87,13 +87,9 @@ test("contact administrator modal and API route are implemented securely", () =>
   assert.match(apiCode, /role_v2 === "ADMIN"/);
 });
 
-test("localized patient name helper maps approved transliterations", () => {
+test("patient name helper preserves canonical legal name verbatim across locales", () => {
   const helperPath = path.join(root, "src/lib/patient-name.ts");
   const helperCode = fs.readFileSync(helperPath, "utf8");
-  assert.match(helperCode, /சாய் விமெந்தன்/);
-  assert.match(helperCode, /साई विमेंथन/);
-  assert.match(helperCode, /సాయి విమెంతన్/);
-  assert.match(helperCode, /സായ് വിമെന്തൻ/);
-  assert.match(helperCode, /ಸಾಯಿ ವಿಮೆಂಥನ್/);
-  assert.match(helperCode, /سای ویمنتان/);
+  assert.match(helperCode, /fullName\.trim\(\)/);
+  assert.match(helperCode, /getLocalizedPatientName/);
 });
