@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSupabaseServerClient } from "@/lib/supabase-server";
+import { getSupabaseServerClient, getSupabaseAdminClient } from "@/lib/supabase-server";
 import { getAuthenticatedUser } from "@/lib/authorization";
 
 /**
@@ -11,8 +11,8 @@ import { getAuthenticatedUser } from "@/lib/authorization";
  * 4. Cleans up user-owned records (appointment requests, emergency contacts, device tokens, health records).
  * 5. Anonymizes public.profiles (clearing all PII and external credentials).
  * 6. Revokes device connections and external integrations.
- * 7. Records retention note for immutable audit/security records.
- * 8. Signs out user session and marks deletion request COMPLETED.
+ * 7. Deletes or disables the auth.users identity through privileged admin client (if configured).
+ * 8. Signs out user session, invalidates tokens, and marks deletion request COMPLETED.
  */
 export async function POST(request: Request) {
   const user = await getAuthenticatedUser();
@@ -107,7 +107,17 @@ export async function POST(request: Request) {
         .eq("id", deletionRequestId);
     }
 
-    // 7. Sign out the session
+    // 7. Delete or disable the auth.users identity if privileged admin client is configured
+    try {
+      const adminClient = getSupabaseAdminClient();
+      if (adminClient) {
+        await adminClient.auth.admin.deleteUser(user.id);
+      }
+    } catch (authDelErr: unknown) {
+      console.warn("[api/auth/delete-account] Notice: auth.users deletion notice:", authDelErr);
+    }
+
+    // 8. Sign out the session
     await supabase.auth.signOut();
 
     return NextResponse.json({
