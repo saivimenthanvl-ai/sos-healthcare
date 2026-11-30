@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Navigation } from "@/components/Navigation";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SosLogo } from "@/components/SosLogo";
 

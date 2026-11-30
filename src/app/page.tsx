@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { useAuth } from "@/contexts/AuthContext";
 import { Navigation } from "@/components/Navigation";
 import { AuthenticatedDashboardView } from "@/components/AuthenticatedDashboardView";
@@ -27,7 +26,6 @@ export default function HomePage() {
             </Link>
             <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
               <Navigation />
-              <ThemeToggle />
               {!user && (
                 <Link href="/auth/login" className="shrink-0">
                   <Button variant="danger" size="sm" className="hidden sm:inline-flex text-xs px-3 py-1.5">
