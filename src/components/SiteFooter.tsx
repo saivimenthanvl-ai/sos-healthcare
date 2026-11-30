@@ -89,6 +89,27 @@ export function SiteFooter() {
                   </Link>
                 </li>
                 <li>
+                  <Link
+                    href="/faq"
+                    className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded font-medium text-teal-600 dark:text-teal-400"
+                  >
+                    Patient Help &amp; Safety FAQ
+                  </Link>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (typeof window !== "undefined") {
+                        window.dispatchEvent(new CustomEvent("sos:open-cookie-preferences"));
+                      }
+                    }}
+                    className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-left rtl:text-right focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded"
+                  >
+                    Cookie Preferences
+                  </button>
+                </li>
+                <li>
                   <button
                     type="button"
                     onClick={() => setAdminModalOpen(true)}

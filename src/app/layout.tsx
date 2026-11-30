@@ -6,6 +6,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { Toaster } from "@/components/ui/Toaster";
+import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -126,6 +127,7 @@ export default function RootLayout({
             <AuthProvider>
               {children}
 
+              <CookieConsentBanner />
               <Toaster />
             </AuthProvider>
           </LanguageProvider>
