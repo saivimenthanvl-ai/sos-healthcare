@@ -179,12 +179,16 @@ export default function SettingsPage() {
         body: JSON.stringify({ confirmation: "DELETE_MY_ACCOUNT" }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Deletion failed");
+      if (!res.ok) throw new Error(data.error || "Unable to request deletion");
 
-      toast("Your account and associated profile records have been deleted.", "success");
-      setDeleteModalOpen(false);
-      await signOut();
-      router.push("/");
+      if (res.status === 202 && data.requestAccepted) {
+        toast("Deletion request recorded. Your account and health records remain available until the verified deletion process is completed.", "success");
+        setDeleteModalOpen(false);
+        setDeleteConfirmText("");
+        return;
+      }
+
+      throw new Error("Unexpected deletion response. No deletion has been verified.");
     } catch (err: unknown) {
       toast(err instanceof Error ? err.message : "Failed to delete account", "error");
     } finally {
@@ -925,10 +929,10 @@ export default function SettingsPage() {
           <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 space-y-4 border border-slate-200 dark:border-slate-800 shadow-2xl">
             <div className="flex items-center gap-3 text-red-600 dark:text-red-400">
               <AlertTriangleIcon className="h-6 w-6 shrink-0" />
-              <h3 className="text-lg font-bold">Permanently Delete Account?</h3>
+              <h3 className="text-lg font-bold">Request Account Deletion?</h3>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              This action permanently clears your profile, saved private appointment planning requests, emergency contacts, and device connections from SOS Healthcare.
+              This submits a deletion request for review. Your account, medical records, appointments and connected devices will remain unchanged until a verified deletion process is completed.
               Past immutable security and administrative inquiry logs are retained for fraud prevention in accordance with our data retention policy.
             </p>
             <div>
@@ -961,7 +965,7 @@ export default function SettingsPage() {
                 disabled={deleteConfirmText !== "DELETE_MY_ACCOUNT"}
                 onClick={handleConfirmDelete}
               >
-                Confirm Delete
+                Submit Deletion Request
               </Button>
             </div>
           </div>
