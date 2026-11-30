@@ -60,6 +60,11 @@ export async function getAuthenticatedUser(_req?: NextRequest): Promise<Requesti
   };
 }
 
+/**
+ * Clinical sharing requires an approved doctor and an active, unexpired
+ * patient-specific sharing permission. An appointment is never sufficient.
+ * Data access must also be enforced by database RLS.
+ */
 export async function canDoctorAccessPatient(
   doctorId: string,
   patientId: string
@@ -67,30 +72,32 @@ export async function canDoctorAccessPatient(
   if (doctorId === patientId) return false;
 
   const supabase = await getSupabaseServerClient();
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError || !user || user.id !== doctorId) return false;
 
-  try {
-    const { data: appointments } = await supabase
-      .from("appointments")
-      .select("id")
-      .eq("doctor_id", doctorId)
-      .eq("patient_id", patientId)
-      .in("status", ["PENDING", "CONFIRMED"])
-      .limit(1);
+  const { data: profile, error: roleError } = await supabase
+    .from("profiles")
+    .select("role_v2")
+    .eq("id", doctorId)
+    .maybeSingle();
+  if (roleError || profile?.role_v2 !== "DOCTOR") return false;
 
-    if (appointments?.length) return true;
+  const { data: doctor, error: doctorError } = await supabase
+    .from("doctor_profiles")
+    .select("verification_status")
+    .eq("user_id", doctorId)
+    .maybeSingle();
+  if (doctorError || doctor?.verification_status !== "VERIFIED") return false;
 
-    const { data: sharing } = await supabase
-      .from("health_sharing_permissions")
-      .select("id, expires_at")
-      .eq("doctor_id", doctorId)
-      .eq("patient_id", patientId)
-      .eq("status", "ACTIVE")
-      .limit(1);
+  const { data: sharing, error: sharingError } = await supabase
+    .from("health_sharing_permissions")
+    .select("expires_at")
+    .eq("doctor_id", doctorId)
+    .eq("patient_id", patientId)
+    .eq("status", "ACTIVE");
 
-    const permission = sharing?.[0];
-    if (!permission) return false;
-    return !permission.expires_at || new Date(permission.expires_at).getTime() > Date.now();
-  } catch {
-    return false;
-  }
+  if (sharingError || !sharing?.length) return false;
+  return sharing.some(permission =>
+    !permission.expires_at || new Date(permission.expires_at).getTime() > Date.now()
+  );
 }
