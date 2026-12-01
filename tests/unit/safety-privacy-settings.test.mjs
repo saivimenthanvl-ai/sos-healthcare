@@ -40,7 +40,11 @@ test("settings provides cookie preferences, privacy defaults, data export, and d
   assert.match(code, /Strictly Essential Cookies/);
   assert.match(code, /Optional Anonymous Performance & Analytics/);
   assert.match(code, /Export My Data Archive/);
-  assert.match(code, /Permanently Delete Account/);
+  assert.match(code, /Request Account Deletion/);
+  assert.match(code, /Submit Deletion Request/);
+  assert.match(code, /res\.status === 202 && data\.requestAccepted/);
+  assert.match(code, /remain unchanged until a verified deletion process is completed/);
+  assert.doesNotMatch(code, /Permanently Delete Account/);
   assert.match(code, /DELETE_MY_ACCOUNT/);
 });
 

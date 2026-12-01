@@ -20,7 +20,7 @@ test("Additive Supabase migration 012 defines deletion requests and cookie conse
   assert.match(sql, /REVOKE ALL ON public\.account_deletion_requests FROM anon/);
 });
 
-test("Account deletion endpoint logs durable deletion request and handles retention exceptions", () => {
+test("Account deletion endpoint records a pending request without deleting account data", () => {
   const delRoutePath = path.join(root, "src/app/api/auth/delete-account/route.ts");
   const code = fs.readFileSync(delRoutePath, "utf8");
 
@@ -28,8 +28,14 @@ test("Account deletion endpoint logs durable deletion request and handles retent
   assert.match(code, /DELETE_MY_ACCOUNT/);
   assert.match(code, /account_deletion_requests/);
   assert.match(code, /retention_exceptions/);
-  assert.match(code, /Deleted User/);
-  assert.match(code, /supabase\.auth\.signOut/);
+  assert.match(code, /user_id:\s*user\.id/);
+  assert.match(code, /status:\s*"REQUESTED"/);
+  assert.match(code, /if \(error \|\| !data\) throw/);
+  assert.match(code, /success:\s*false,\s*requestAccepted:\s*true/);
+  assert.match(code, /status:\s*202/);
+  assert.match(code, /status:\s*503/);
+  assert.match(code, /medical records have not been deleted/);
+  assert.doesNotMatch(code, /Deleted User|\.delete\(|\.auth\.admin\.deleteUser\(|\.auth\.signOut\(/);
 });
 
 test("Cookie consent module enforces essential vs optional categories and localStorage/cookie persistence", () => {
