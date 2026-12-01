@@ -404,9 +404,7 @@ export function MapView({
   const [activeInfoWindowId, setActiveInfoWindowId] = useState<string | null>(null);
   const [authError, setAuthError] = useState(false);
 
-  const apiKey =
-    process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ||
-    "AIzaSyBku4DZE9u-DVmncU1cz1cXZHiNqt7298o";
+  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim();
 
   const mapId = process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID || undefined;
 
