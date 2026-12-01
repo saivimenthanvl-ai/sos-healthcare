@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches:
+      - main
       - security/harden-emergency-integrity-20261008
 permissions:
   contents: read
@@ -12,6 +13,16 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Reject committed Google API keys
+        shell: bash
+        run: |
+          if git grep -I -l -E 'AIza[0-9A-Za-z_-]{35}' -- .; then
+            echo "::error::Google API key detected in tracked files. Remove the key and rotate it."
+            exit 1
+          else
+            status=$?
+            if [ "$status" -ne 1 ]; then exit "$status"; fi
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
