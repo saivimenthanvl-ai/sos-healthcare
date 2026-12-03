@@ -3,12 +3,6 @@ import { Navigation } from "@/components/Navigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SosLogo } from "@/components/SosLogo";
 
-export const metadata = {
-  title: "SOS Healthcare",
-  description:
-    "SOS Healthcare: Location-aware emergency guidance, emergency contact alerts, nearby hospital discovery, and private appointment planning.",
-};
-
 export default function MainLayout({
   children,
 }: {

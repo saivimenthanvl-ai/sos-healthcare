@@ -19,16 +19,27 @@ interface ApiResponse {
   radius_km: number;
 }
 
-function HospitalsPageContent() {
+// useSearchParams opts its Suspense subtree out of prerendering, so it lives alone.
+function MapParamSync({ onMapRequested }: { onMapRequested: () => void }) {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    if (searchParams.get("map") === "true") onMapRequested();
+  }, [searchParams, onMapRequested]);
+
+  return null;
+}
+
+export default function HospitalsPage() {
   const { user } = useAuth();
   const { t } = useLanguage();
-  const searchParams = useSearchParams();
   const { latitude, longitude, error, loading: locationLoading, requestLocation } = useLocation();
   const [hospitals, setHospitals] = useState<Hospital[]>([]);
   const [loading, setLoading] = useState(false);
   const [searchRadius, setSearchRadius] = useState(20);
   const [searchTerm, setSearchTerm] = useState("");
-  const [showMap, setShowMap] = useState(searchParams.get("map") === "true");
+  const [showMap, setShowMap] = useState(false);
+  const openMap = useCallback(() => setShowMap(true), []);
   const [selectedHospitalForBooking, setSelectedHospitalForBooking] = useState<Hospital | null>(null);
   const [bookingToast, setBookingToast] = useState<string | null>(null);
 
@@ -84,6 +95,10 @@ function HospitalsPageContent() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
+      <Suspense fallback={null}>
+        <MapParamSync onMapRequested={openMap} />
+      </Suspense>
+
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t.hospitals.title}</h1>
@@ -233,19 +248,5 @@ function HospitalsPageContent() {
         />
       )}
     </div>
-  );
-}
-
-export default function HospitalsPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="flex items-center justify-center py-12">
-          <div className="animate-spin rounded-full h-6 w-6 border-2 border-blue-600 border-t-transparent" />
-        </div>
-      }
-    >
-      <HospitalsPageContent />
-    </Suspense>
   );
 }

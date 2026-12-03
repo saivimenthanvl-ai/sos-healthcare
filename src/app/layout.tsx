@@ -39,10 +39,6 @@ export const metadata: Metadata = {
 
   category: "Healthcare",
 
-  alternates: {
-    canonical: "/",
-  },
-
   robots: {
     index: true,
     follow: true,
@@ -60,8 +56,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-
-    url: BASE_URL,
 
     siteName: "SOS Healthcare",
 
