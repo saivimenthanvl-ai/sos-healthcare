@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { Toaster } from "@/components/ui/Toaster";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
+import { GoogleTagManager } from "@/components/GoogleTagManager";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -122,6 +123,7 @@ export default function RootLayout({
               {children}
 
               <CookieConsentBanner />
+              <GoogleTagManager />
               <Toaster />
             </AuthProvider>
           </LanguageProvider>
